@@ -1,0 +1,4 @@
+aarch64-linux-gcc -Wall -Wextra -O2 -c main.c -o main.o
+aarch64-linux-gcc -Wall -Wextra -O2 -fPIC -c message.c -o message.o
+aarch64-linux-gcc -shared -o libmessage.so message.o
+aarch64-linux-gcc -o hello main.o -L. -lmessage -Wl,-rpath,'$ORIGIN'
